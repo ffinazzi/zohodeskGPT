@@ -1,0 +1,154 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho Desk API",
+    "version": "1.0.0",
+    "description": "OpenAPI spec per accedere a Zoho Desk Cloud: ticket, agenti e contatti."
+  },
+  "servers": [
+    {
+      "url": "https://desk.zoho.com/api/v1"
+    }
+  ],
+  "paths": {
+    "/tickets": {
+      "get": {
+        "summary": "Recupera i ticket",
+        "description": "Elenca i ticket di Zoho Desk con possibilità di filtrare per stato, priorità, agente, cliente e date.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 50 },
+            "description": "Numero massimo di ticket da recuperare (max 100)."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": { "type": "string", "format": "date-time" },
+            "description": "Data/ora di inizio (ISO 8601)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": { "type": "string", "format": "date-time" },
+            "description": "Data/ora di fine (ISO 8601)."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Stato del ticket (es. Open, Closed, On Hold)."
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Priorità del ticket (High, Medium, Low, Urgent)."
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "ID o nome dell’agente assegnato."
+          },
+          {
+            "name": "contactId",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "ID del contatto (cliente)."
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "ID dell’account (azienda cliente)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista di ticket filtrati",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "subject": { "type": "string" },
+                          "status": { "type": "string" },
+                          "priority": { "type": "string" },
+                          "assignee": { "type": "object" },
+                          "contact": { "type": "object" },
+                          "createdTime": { "type": "string" },
+                          "modifiedTime": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents": {
+      "get": {
+        "summary": "Elenco agenti",
+        "description": "Recupera tutti gli agenti attivi in Zoho Desk.",
+        "responses": {
+          "200": {
+            "description": "Lista agenti",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "string" },
+                      "name": { "type": "string" },
+                      "emailId": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts": {
+      "get": {
+        "summary": "Elenco contatti",
+        "description": "Recupera tutti i contatti/utenti finali.",
+        "responses": {
+          "200": {
+            "description": "Lista contatti",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "string" },
+                      "lastName": { "type": "string" },
+                      "email": { "type": "string" },
+                      "accountId": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
